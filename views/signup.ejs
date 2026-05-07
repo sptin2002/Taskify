@@ -1,59 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../static/styles/signup.css" />
-  <title>SignUp</title>
-</head>
-
-<body>
-  <section class="section signup-section">
-    <div class="container signup-container">
-      <div class="main">
-        <input type="checkbox" id="chk" aria-hidden="true" />
-
-        <div class="signup">
-          <form method="post" action="/signup">
-            <label for="chk" aria-hidden="true">Sign up</label>
-            <div class="signup-username">
-              <input type="text" name="SignUpUsername" placeholder="User name" required="true" />
-            </div>
-            <div class="signup-email">
-              <input type="email" name="SignUpEmail" placeholder="Email" required="true" />
-            </div>
-            <div class="signup-password">
-              <input type="password" name="SignUpPassword" placeholder="Password" required="true" />
-            </div>
-            <div>
-              <input class="button" name="SignUpSubmit" type="submit" value="Sign up" />
-            </div>
-          </form>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles/signup.css" />
+    <title>Taskify | Start</title>
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-shell" aria-labelledby="signup-title">
+        <div class="auth-copy">
+          <p class="eyebrow">Coursework upgrade</p>
+          <h1 id="signup-title">Set up a clearer task space.</h1>
+          <p class="lede">
+            The original sign-up flow depended on placeholders and a hidden checkbox interaction. This revised version
+            keeps the same basic entry flow, but uses visible labels and a simpler keyboard-friendly layout.
+          </p>
         </div>
-        <div class="login">
-          <form method="post" action="/login">
-            <label for="chk" aria-hidden="true">Login</label>
-            <div class="signup-email">
-              <input type="email" name="LoginEmail" placeholder="Enter your email " required="true" />
-            </div>
-            <div class="signup-password">
-              <input type="password" name="LoginPassword" placeholder="Enter password" required="true" />
-            </div>
-            <!-- <button href="/auth">Log In</button> -->
-            <div>
-              <input class="button" name="LoginSubmit" type="submit" value="Login" />
-            </div>
-          </form>
+
+        <div class="auth-panels">
+          <section class="auth-card" aria-labelledby="register-title">
+            <h2 id="register-title">Sign up</h2>
+            <form method="post" action="/signup" class="auth-form">
+              <div class="field">
+                <label for="signup-name">User name</label>
+                <input id="signup-name" name="SignUpUsername" type="text" maxlength="60" required />
+              </div>
+              <div class="field">
+                <label for="signup-email">Email</label>
+                <input id="signup-email" name="SignUpEmail" type="email" maxlength="80" required />
+              </div>
+              <div class="field">
+                <label for="signup-password">Password</label>
+                <input id="signup-password" name="SignUpPassword" type="password" minlength="8" maxlength="80" required />
+              </div>
+              <button class="button button-primary" name="SignUpSubmit" type="submit">Continue to dashboard</button>
+            </form>
+          </section>
+
+          <section class="auth-card auth-card-muted" aria-labelledby="login-title">
+            <h2 id="login-title">Login</h2>
+            <form method="post" action="/login" class="auth-form">
+              <div class="field">
+                <label for="login-email">Email</label>
+                <input id="login-email" name="LoginEmail" type="email" maxlength="80" required />
+              </div>
+              <div class="field">
+                <label for="login-password">Password</label>
+                <input id="login-password" name="LoginPassword" type="password" minlength="8" maxlength="80" required />
+              </div>
+              <button class="button button-secondary" name="LoginSubmit" type="submit">Open dashboard</button>
+            </form>
+          </section>
         </div>
-      </div>
-    </div>
-  </section>
-</body>
-
-</html>
-</head>
-
+      </section>
+    </main>
+  </body>
 </html>

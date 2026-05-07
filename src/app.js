@@ -1,39 +1,48 @@
-const { urlencoded } = require("express");
 const express = require("express");
 const path = require("path");
 require("dotenv").config();
-require("../src/db/conn");
-const views_path = path.join(__dirname, "../views");
-const static_path = path.join(__dirname, "../static");
+
+const { urlencoded } = express;
 const app = express();
-const port = process.env.PORT || 80;
+const viewsPath = path.join(__dirname, "../views");
+const staticPath = path.join(__dirname, "../static");
+const port = process.env.PORT || 3000;
 
-
-app.use("/static", express.static(static_path));
+app.use("/static", express.static(staticPath));
 app.use(express.json());
 app.use(urlencoded({ extended: false }));
 
-
 app.set("view engine", "ejs");
-app.set("views", views_path);
+app.set("views", viewsPath);
 
 app.get("/", (req, res) => {
-    res.status(200).render("index.ejs");
+  res.status(200).render("index.ejs");
 });
 
 app.get("/signup", (req, res) => {
-    res.status(200).render("signup.ejs");
+  res.status(200).render("signup.ejs");
 });
 
-// In Future this dashboard will be rendered after authentication of users 
 app.get("/dashboard", (req, res) => {
-    res.status(200).render("dashboard/dashboard.ejs");
+  res.status(200).render("dashboard/dashboard.ejs");
 });
 
+app.post("/signup", (req, res) => {
+  res.redirect(303, "/dashboard");
+});
 
+app.post("/login", (req, res) => {
+  res.redirect(303, "/dashboard");
+});
 
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
-//* listen
-app.listen(port, () => {
+if (require.main === module) {
+  app.listen(port, () => {
     console.log(`The application started successfully on port ${port}`);
-});
+  });
+}
+
+module.exports = app;
